@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15× more nitric oxide on the exhale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:           #141311;
+    --bg-card:      #1d1c1a;
+    --bg-inner:     #191816;
+    --text:         #e8e6e0;
+    --text-mid:     #b8b6af;
+    --text-muted:   #888680;
+    --text-faint:   #5a5853;
+    --border:       #2a2925;
+    --border-soft:  #232220;
+    --accent:       #8ab485;
+    --accent-dim:   #5a7a56;
+    --accent-glow:  rgba(138, 180, 133, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    min-height: 100vh;
+  }
+
+  body {
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 56px 32px 80px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.15s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.25s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.35s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.45s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.55s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.65s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.75s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.85s; }
+
+  /* Eyebrow */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .eyebrow svg {
+    width: 14px; height: 14px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-number {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 92px;
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .hero-text {
+    font-size: 18px;
+    color: var(--text);
+    font-weight: 300;
+    padding-bottom: 14px;
+    max-width: 320px;
+  }
+
+  /* Lead */
+  .lead {
+    font-size: 16px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  /* Toggle */
+  .toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .toggle-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .toggle-btn:hover {
+    border-color: var(--accent-dim);
+    color: var(--text);
+  }
+  .toggle-btn.active {
+    background: var(--bg-card);
+    border-color: var(--accent-dim);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--accent-dim), 0 0 24px var(--accent-glow);
+  }
+
+  /* Viz card */
+  .viz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .particles {
+    height: 220px;
+    background: var(--bg-inner);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .dot {
+    position: absolute;
+    background: var(--accent);
+    border-radius: 50%;
+    will-change: transform, opacity;
+    box-shadow: 0 0 6px var(--accent-glow);
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 16px;
+    gap: 24px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .stat-value {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--text);
+  }
+  .stat-value .unit {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: 6px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  .stat-right { text-align: right; }
+  .stat-right .stat-value { color: var(--accent); }
+
+  .progress {
+    height: 4px;
+    background: #0d0c0b;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    width: 6.6%;
+    transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  /* Mechanisms */
+  .mechanisms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .mech {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    padding: 20px;
+    border-radius: 10px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .mech:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+  .mech svg {
+    width: 18px; height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+  .mech-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+  .mech-body {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border-soft);
+    margin: 32px 0 24px;
+  }
+
+  /* Protocol */
+  .protocol {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+  .protocol-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .protocol-text {
+    font-size: 15px;
+    color: var(--text);
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .cta {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+  }
+  .cta:hover {
+    border-color: var(--accent-dim);
+    background: var(--bg-card);
+    color: var(--accent);
+  }
+
+  /* Citation */
+  .citation {
+    font-size: 11px;
+    color: var(--text-faint);
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  /* Keyframes for dot motion */
+  @keyframes drift-quiet {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(var(--dx), var(--dy)); }
+  }
+  @keyframes drift-humming {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+      opacity: var(--op);
+    }
+    25% {
+      transform: translate(var(--dx), var(--dy)) scale(1.4);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(calc(var(--dx) * -0.4), calc(var(--dy) * 1.3)) scale(1.1);
+      opacity: 0.85;
+    }
+    75% {
+      transform: translate(calc(var(--dx) * 0.7), calc(var(--dy) * -0.6)) scale(1.5);
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-bg {
+    0%, 100% { background: var(--bg-inner); }
+    50%      { background: #1c1b18; }
+  }
+  .particles.humming { animation: pulse-bg 1.2s ease-in-out infinite; }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    body { padding: 32px 20px 60px; }
+    .hero-number { font-size: 64px; }
+    .hero-text { font-size: 16px; padding-bottom: 6px; }
+    .mechanisms { grid-template-columns: 1fr; }
+    .protocol { grid-template-columns: 1fr; }
+    .cta { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="stagger">
+
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24"><path d="M9 3v6l-3 6a4 4 0 004 4h4a4 4 0 004-4l-3-6V3"/><line x1="8" y1="3" x2="16" y2="3"/></svg>
+      Respiratory Physiology · Peer Reviewed · 2002
+    </div>
+
+    <div class="hero">
+      <div class="hero-number">15×</div>
+      <div class="hero-text">more nitric oxide on the exhale</div>
+    </div>
+
+    <p class="lead">Humming for ten seconds releases the same vasodilator molecule that won the 1998 Nobel Prize in Medicine, the same one Viagra prolongs the action of. The paranasal sinuses are the densest NO factory in the human body, and quiet breathing barely flushes any of it out.</p>
+
+    <div class="toggle">
+      <button class="toggle-btn active" data-mode="quiet">Quiet exhale</button>
+      <button class="toggle-btn" data-mode="humming">Humming exhale</button>
+    </div>
+
+    <div class="viz-card">
+      <div class="particles" id="particles"></div>
+      <div class="stats">
+        <div>
+          <div class="stat-label">Nasal NO concentration</div>
+          <div class="stat-value"><span id="ppb">250</span><span class="unit">ppb</span></div>
+        </div>
+        <div class="stat-right">
+          <div class="stat-label">Vs baseline</div>
+          <div class="stat-value"><span id="multi">1.0</span>×</div>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    </div>
+
+    <div class="mechanisms">
+      <div class="mech">
+        <svg viewBox="0 0 24 24"><path d="M2 12h3l2-7 3 14 3-10 2 5h7"/></svg>
+        <div class="mech-title">Vibration flush</div>
+        <div class="mech-body">Sound waves near 130 hertz oscillate stored sinus NO into the airway</div>
+      </div>
+      <div class="mech">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M8 22h8"/><path d="M12 18v4"/></svg>
+        <div class="mech-title">Endothelial signal</div>
+        <div class="mech-body">NO crosses the alveolar membrane and dilates pulmonary vessels</div>
+      </div>
+      <div class="mech">
+        <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="mech-title">Microbial kill</div>
+        <div class="mech-body">NO inactivates inhaled bacteria and viruses before they reach the lungs</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="protocol">
+      <div>
+        <div class="protocol-label">Protocol</div>
+        <div class="protocol-text">Bhramari pranayama. Mouth closed, inhale through the nose, hum on the exhale for 10 to 15 seconds. 5 rounds before sleep, before training, or at the first symptom of a cold.</div>
+      </div>
+      <button class="cta">Build me a 30 day protocol →</button>
+    </div>
+
+    <p class="citation">Weitzberg E, Lundberg JON. Humming greatly increases nasal nitric oxide. American Journal of Respiratory and Critical Care Medicine. 2002;166(2):144 to 145. Replicated by Maniscalco et al, Journal of Applied Physiology 2003;94(4):1370 to 1374. Mechanism review: Lundberg JO, Weitzberg E. Nitric Oxide. 2008;19(2):95 to 104.</p>
+
+  </div>
+</div>
+
+<script>
+  const particlesEl = document.getElementById('particles');
+  const ppbEl = document.getElementById('ppb');
+  const multiEl = document.getElementById('multi');
+  const progressEl = document.getElementById('progress');
+  const btns = document.querySelectorAll('.toggle-btn');
+
+  let currentMode = 'quiet';
+
+  function buildDots(count, mode) {
+    particlesEl.innerHTML = '';
+    const w = particlesEl.clientWidth;
+    const h = particlesEl.clientHeight;
+
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+
+      const size = mode === 'humming'
+        ? 2 + Math.random() * 7
+        : 2 + Math.random() * 5;
+
+      // Cluster slightly toward center for organic feel
+      const cx = w / 2;
+      const cy = h / 2;
+      const rx = (Math.random() - 0.5) * w * 0.95;
+      const ry = (Math.random() - 0.5) * h * 0.85;
+      const x = cx + rx - size / 2;
+      const y = cy + ry - size / 2;
+
+      const dx = (Math.random() - 0.5) * (mode === 'humming' ? 50 : 18);
+      const dy = (Math.random() - 0.5) * (mode === 'humming' ? 50 : 18);
+      const dur = mode === 'humming'
+        ? 0.9 + Math.random() * 1.4
+        : 3 + Math.random() * 3;
+      const op = mode === 'humming'
+        ? 0.55 + Math.random() * 0.4
+        : 0.35 + Math.random() * 0.4;
+
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      dot.style.setProperty('--dx', dx + 'px');
+      dot.style.setProperty('--dy', dy + 'px');
+      dot.style.setProperty('--op', op);
+      dot.style.opacity = op;
+      dot.style.animation =
+        (mode === 'humming' ? 'drift-humming ' : 'drift-quiet ') +
+        dur + 's ease-in-out infinite';
+      dot.style.animationDelay = (Math.random() * dur) + 's';
+
+      particlesEl.appendChild(dot);
+    }
+  }
+
+  function tickNumber(el, from, to, duration, decimals) {
+    const start = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = from + (to - from) * eased;
+      el.textContent = decimals === 0
+        ? Math.round(val).toLocaleString()
+        : val.toFixed(decimals);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function setMode(mode) {
+    if (mode === currentMode) return;
+    currentMode = mode;
+
+    btns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    particlesEl.classList.toggle('humming', mode === 'humming');
+
+    if (mode === 'humming') {
+      buildDots(65, 'humming');
+      tickNumber(ppbEl, 250, 3750, 1200, 0);
+      tickNumber(multiEl, 1.0, 15.0, 1200, 1);
+      progressEl.style.width = '100%';
+    } else {
+      buildDots(32, 'quiet');
+      tickNumber(ppbEl, 3750, 250, 900, 0);
+      tickNumber(multiEl, 15.0, 1.0, 900, 1);
+      progressEl.style.width = '6.6%';
+    }
+  }
+
+  btns.forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+
+  // Wait for fonts and layout before placing dots
+  window.addEventListener('load', () => {
+    setTimeout(() => buildDots(32, 'quiet'), 100);
+  });
+
+  // Re-layout on resize
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => buildDots(
+      currentMode === 'humming' ? 65 : 32,
+      currentMode
+    ), 200);
+  });
+</script>
+
+</body>
+</html>
